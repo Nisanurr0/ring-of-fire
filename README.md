@@ -2,7 +2,7 @@
 Pasifik Ateş Çemberi (Ring of Fire) 2025 yılı M4.5+ USGS deprem verileri ve mekansal katmanlarını içeren GeoPackage veritabanı.
 # Ring of Fire (Pasifik Ateş Çemberi) — 2025 Deprem Haritası
 
-![Ring of Fire 2025 Deprem Haritası](ring_of_fire_2025.jpg)
+![Ring of Fire 2025 Deprem Haritası](ring_of_fire_2025.png)
 
 > 📄 Haritanın yüksek çözünürlüklü PDF halini incelemek isterseniz [`ring_of_fire_2025.pdf`](ring_of_fire_2025.pdf) dosyasına göz atabilirsiniz.
 
@@ -10,8 +10,8 @@ Pasifik Ateş Çemberi (Ring of Fire) üzerindeki sismik hareketliliği görsell
 
 ## Çalışmada Neler Var?
 
-* **`ring_of_fire_2025.jpg` / `.pdf`:** Pasifik'i merkeze alan Equal Earth Asia-Pacific (`EPSG:8859`) projeksiyonunda hazırlanmış, 7.0 ve üzeri depremlerin etiketlendiği harita çıktısı.
-* **`ring_of_fire.gpkg`:** Çalışmada kullandığım tüm katmanları ve QGIS stil ayarlarını tek dosyada toplayan GeoPackage veritabanı:
+* **`ring_of_fire_2025.png` / `.pdf`:** Pasifik'i merkeze alan Equal Earth Asia-Pacific (`EPSG:8859`) projeksiyonunda hazırlanmış, 7.0 ve üzeri depremlerin etiketlendiği harita çıktısı.
+* **`ring_of_fire_share.gpkg`:** Çalışmada kullandığım tüm katmanları ve QGIS stil ayarlarını tek dosyada toplayan GeoPackage veritabanı:
 
 | Katman / Tablo | Geometri | Ne İşe Yarıyor? |
 | :--- | :--- | :--- |
@@ -28,7 +28,7 @@ Pasifik Ateş Çemberi (Ring of Fire) üzerindeki sismik hareketliliği görsell
 ## Nasıl Kullanılır?
 
 **QGIS veya ArcGIS Pro ile:**
-`ring_of_fire.gpkg` dosyasını indirip doğrudan QGIS'e sürüklediğinizde tüm katmanlar kayıtlı sembolojisiyle birlikte otomatik olarak açılır.
+`ring_of_fire_share.gpkg` dosyasını indirip doğrudan QGIS'e sürüklediğinizde tüm katmanlar kayıtlı sembolojisiyle birlikte otomatik olarak açılır.
 
 **Python (GeoPandas) ile:**
 Veriyi kod tarafında incelemek isterseniz:
@@ -36,7 +36,7 @@ Veriyi kod tarafında incelemek isterseniz:
 ```python
 import geopandas as gpd
 
-depremler = gpd.read_file("ring_of_fire.gpkg", layer="usgs_2025_m45")
+depremler = gpd.read_file("ring_of_fire_share.gpkg", layer="usgs_2025_m45")
 print(f"Toplam kayıt: {len(depremler)}")
 print(depremler[["time", "place", "mag", "depth"]].head())
 ```
